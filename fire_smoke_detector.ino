@@ -1,31 +1,39 @@
+#define FLAME_PIN 7
 #define SMOKE_PIN A0
 #define BUZZER_PIN 8
 #define LED_PIN 9
 
-int smokeValue = 0;
-int smokeThreshold = 300; // adjust after observing normal readings
+int smokeThreshold = 250; // adjust based on your readings
 
 void setup() {
+  pinMode(FLAME_PIN, INPUT);
   pinMode(BUZZER_PIN, OUTPUT);
   pinMode(LED_PIN, OUTPUT);
+
   Serial.begin(9600);
 }
 
 void loop() {
 
-  smokeValue = analogRead(SMOKE_PIN);
+  int flameStatus = digitalRead(FLAME_PIN);
+  int smokeValue = analogRead(SMOKE_PIN);
 
-  Serial.print("Smoke Value: ");
-  Serial.println(smokeValue);
+  // print values for debugging
+  Serial.print("Smoke: ");
+  Serial.print(smokeValue);
+  Serial.print("  Flame: ");
+  Serial.println(flameStatus);
 
-  if (smokeValue >= smokeThreshold) {
+  bool smokeDetected = smokeValue >= smokeThreshold;
+  bool flameDetected =
+      flameStatus == LOW; // flame sensors usually LOW when fire detected
+
+  if (smokeDetected || flameDetected) {
     digitalWrite(BUZZER_PIN, HIGH);
     digitalWrite(LED_PIN, HIGH);
-    Serial.println("SMOKE DETECTED");
   } else {
     digitalWrite(BUZZER_PIN, LOW);
     digitalWrite(LED_PIN, LOW);
-    Serial.println("Normal Air");
   }
 
   delay(500);
