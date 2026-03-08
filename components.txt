@@ -1,0 +1,9 @@
+Arduino UNO
+MQ-2 Smoke Sensor
+Flame Sensor
+Active Buzzer
+LED
+220 Ohm Resistor
+Breadboard
+Jumper Wires
+USB Cable
